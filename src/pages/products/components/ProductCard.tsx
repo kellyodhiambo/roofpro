@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { products, COLORS } from '../../../mocks/products';
+import { COLORS } from '../../../mocks/products';
 import type { Product } from '../../../mocks/products';
 import { useCart } from '../../../context/CartContext';
 
@@ -12,8 +12,6 @@ export default function ProductCard({ product }: ProductCardProps) {
   const [selectedColor, setSelectedColor] = useState(product.colors[0]);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
-
-  const _ = products; // ensure import used
 
   const handleAdd = () => {
     addItem({
