@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { COLORS } from '../../../mocks/products';
 import type { Product } from '../../../mocks/products';
 import { useCart } from '../../../context/CartContext';
+import { Link } from 'react-router-dom';
+import { getProductSlug } from '../../../mocks/products';
 
 interface ProductCardProps {
   product: Product;
@@ -56,7 +58,11 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Name */}
         <div>
           <p className="text-xs text-red-600 font-bold uppercase tracking-wider mb-0.5">{product.type}</p>
-          <h3 className="text-sm font-black text-gray-900">{product.name}</h3>
+          <h3 className="text-sm font-black text-gray-900">
+            <Link to={`/products/${getProductSlug(product)}`} className="hover:text-red-600">
+              {product.name}
+            </Link>
+          </h3>
           <p className="text-xs text-gray-500 mt-0.5">Gauge {product.gauge} &bull; {product.length}</p>
         </div>
 

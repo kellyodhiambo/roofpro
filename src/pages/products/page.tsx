@@ -3,6 +3,7 @@ import { products } from '../../mocks/products';
 import Navbar from '../../components/feature/Navbar';
 import Footer from '../../components/feature/Footer';
 import ProductCard from './components/ProductCard';
+import SEO from '../../components/SEO';
 
 const types = ['All', 'Box Profile', 'Corrugated', 'Tile Profile', 'Deep Corrugated'];
 const gauges = ['All', '26', '28', '30'];
@@ -36,6 +37,10 @@ export default function Products() {
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans pb-20 md:pb-0">
+      <SEO
+        title="Mabati Prices and Roofing Sheets Online | RoofPro Kenya"
+        description="Compare online prices for box profile, corrugated, Romano tile profile and deep corrugated mabati in 26, 28 and 30 gauge. Shop RoofPro Kenya and arrange delivery."
+      />
       <Navbar />
 
       {/* Header */}

@@ -2,6 +2,7 @@ import type { RouteObject } from "react-router-dom";
 import NotFound from "../pages/NotFound";
 import Home from "../pages/home/page";
 import Products from "../pages/products/page";
+import ProductDetail from "../pages/products/detail";
 import Cart from "../pages/cart/page";
 
 const routes: RouteObject[] = [
@@ -12,6 +13,10 @@ const routes: RouteObject[] = [
   {
     path: "/products",
     element: <Products />,
+  },
+  {
+    path: "/products/:slug",
+    element: <ProductDetail />,
   },
   {
     path: "/cart",

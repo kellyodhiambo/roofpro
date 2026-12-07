@@ -8,10 +8,15 @@ import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import TrackOrder from './components/TrackOrder';
 import { Link } from 'react-router-dom';
+import SEO from '../../components/SEO';
 
 export default function Home() {
   return (
     <div className="min-h-screen font-sans pb-20 md:pb-0">
+      <SEO
+        title="Buy Mabati Online in Kenya | RoofPro Nationwide Delivery"
+        description="Shop box profile, corrugated, Romano tile profile and deep corrugated mabati online. Compare gauges, colours and prices, then arrange delivery anywhere in Kenya."
+      />
       <Navbar />
       <main>
         <Hero />

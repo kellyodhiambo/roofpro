@@ -5,6 +5,7 @@ import Footer from '../../components/feature/Footer';
 import CartItemRow from './components/CartItem';
 import CheckoutForm from './components/CheckoutForm';
 import { useCart } from '../../context/CartContext';
+import SEO from '../../components/SEO';
 
 export default function Cart() {
   const { items, totalPrice, totalSheets, clearCart } = useCart();
@@ -20,6 +21,7 @@ export default function Cart() {
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans pb-20 md:pb-0">
+      <SEO title="Your Cart | RoofPro Kenya" description="Review the mabati sheets in your RoofPro cart." noIndex />
       <Navbar />
 
       {/* Header */}

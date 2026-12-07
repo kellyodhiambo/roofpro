@@ -13,6 +13,16 @@ export interface Product {
   inStock: boolean;
 }
 
+export function getProductSlug(product: Product) {
+  const productName = product.name
+    .toLowerCase()
+    .replace(/[()]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  const length = product.length.match(/^\d+/)?.[0] ?? '';
+  return `${productName}-gauge-${product.gauge}-${length}m`;
+}
+
 export const COLORS: Record<string, string> = {
   Red: '#C41E3A',
   Blue: '#1565C0',
