@@ -40,7 +40,7 @@ const sheetOptions = [
     finish: 'Glossy',
     pricePerMeter: 500,
     description: 'Gauge 30 glossy-finish box profile mabati. Priced per metre; choose a 2 m or 3 m sheet.',
-    image: productImage('glossy red and blue box profile mabati roofing sheets stacked in a Kenyan hardware store, realistic product photography, visible raised box ridges, landscape', 'roofpro-glossy-box')
+    image: productImage('metallic box profile roofing sheets stacked neatly in hardware store showing ridged corrugated metal profile, vibrant red and grey colors, clean white background, product photography, sharp details, premium quality mabati kenya roofing material with clean straight edges and glossy metallic finish', 'prod1')
   },
   {
     id: 'box-matt-g30',
@@ -50,7 +50,7 @@ const sheetOptions = [
     finish: 'Matt',
     pricePerMeter: 600,
     description: 'Gauge 30 matt-finish box profile mabati. Priced per metre; choose a 2 m or 3 m sheet.',
-    image: productImage('matte finish box profile mabati roofing sheets in charcoal grey and dark green, realistic product photography, visible raised box ridges, Kenyan roofing material, landscape', 'roofpro-matt-box')
+    image: productImage('heavy duty gauge 28 box profile metal roofing sheets in charcoal grey and dark colors stacked in warehouse, industrial product photography, sharp focus, clean background highlighting the strong deep profile ridges, premium Kenya mabati roofing material, metallic sheen, construction grade quality', 'prod2')
   },
   {
     id: 'versatile-g28',
@@ -59,7 +59,7 @@ const sheetOptions = [
     gauge: 28,
     pricePerMeter: 730,
     description: 'Gauge 28 versatile profile mabati. Priced per metre; choose a 2 m or 3 m sheet.',
-    image: productImage('gauge 28 versatile profile mabati roofing sheets stacked neatly, metallic red grey and green finish, realistic Kenyan roofing product photography, landscape', 'roofpro-versatile-28')
+    image: productImage('heavy duty gauge 28 box profile metal roofing sheets in charcoal grey and dark colors stacked in warehouse, industrial product photography, sharp focus, clean background highlighting the strong deep profile ridges, premium Kenya mabati roofing material, metallic sheen, construction grade quality', 'prod2')
   },
   {
     id: 'versatile-g30',
@@ -68,7 +68,7 @@ const sheetOptions = [
     gauge: 30,
     pricePerMeter: 630,
     description: 'Gauge 30 versatile profile mabati. Priced per metre; choose a 2 m or 3 m sheet.',
-    image: productImage('gauge 30 versatile profile mabati roofing sheets stacked neatly, metallic red grey and green finish, realistic Kenyan roofing product photography, landscape', 'roofpro-versatile-30')
+    image: productImage('metallic box profile roofing sheets stacked neatly in hardware store showing ridged corrugated metal profile, vibrant red and grey colors, clean white background, product photography, sharp details, premium quality mabati kenya roofing material with clean straight edges and glossy metallic finish', 'prod1')
   }
 ] as const;
 
@@ -102,7 +102,7 @@ const accessoryProducts: Product[] = [
     unitLabel: 'piece',
     finish: 'Glossy',
     description: 'Ridge accessory for glossy gauge 30 roofing sheets. Price is per piece.',
-    image: productImage('glossy metal roof ridge cap roofing accessory gauge 30 shown alone on clean neutral background, realistic construction product photography, Kenya', 'roofpro-ridge-glossy-30'),
+    image: '',
     colors: [],
     features: ['Glossy finish', 'Gauge 30', 'Sold individually'],
     inStock: true,
@@ -116,7 +116,7 @@ const accessoryProducts: Product[] = [
     price: 800,
     unitLabel: 'piece',
     description: 'Gauge 28 rolltop roofing accessory. Price is per piece.',
-    image: productImage('gauge 28 metal roof rolltop ridge capping roofing accessory shown alone on clean neutral background, realistic product photography, Kenya', 'roofpro-rolltop-28'),
+    image: '',
     colors: [],
     features: ['Gauge 28', 'Sold individually'],
     inStock: true,
@@ -130,7 +130,7 @@ const accessoryProducts: Product[] = [
     price: 700,
     unitLabel: 'piece',
     description: 'Gauge 30 rolltop roofing accessory. Price is per piece.',
-    image: productImage('gauge 30 metal roof rolltop ridge capping roofing accessory shown alone on clean neutral background, realistic product photography, Kenya', 'roofpro-rolltop-30'),
+    image: '',
     colors: [],
     features: ['Gauge 30', 'Sold individually'],
     inStock: true,
