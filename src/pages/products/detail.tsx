@@ -13,13 +13,13 @@ export default function ProductDetail() {
   if (!product) return <NotFound />;
 
   const title = `${product.name}, Gauge ${product.gauge} ${product.length} | RoofPro Kenya`;
-  const description = `${product.description} Price: KSh ${product.price.toLocaleString()} per sheet. Order online from RoofPro and arrange delivery across Kenya.`;
+  const description = `${product.description} Price: KSh ${product.price.toLocaleString()} per ${product.unitLabel}${product.pricePerMeter ? ` (KSh ${product.pricePerMeter.toLocaleString()} per metre)` : ''}. Order online from RoofPro and arrange delivery across Kenya.`;
   const productData = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: `${product.name} Gauge ${product.gauge} ${product.length}`,
     description: product.description,
-    image: product.image,
+    ...(product.image ? { image: product.image } : {}),
     sku: product.id,
     brand: { '@type': 'Brand', name: 'RoofPro' },
     offers: {
@@ -50,7 +50,10 @@ export default function ProductDetail() {
             <h1 className="text-3xl sm:text-4xl font-black text-gray-900 mb-3">
               {product.name} Gauge {product.gauge}
             </h1>
-            <p className="text-gray-600 mb-6">{product.length} roofing sheet · KSh {product.price.toLocaleString()} per sheet</p>
+            <p className="text-gray-600 mb-6">
+              {product.length} {product.unitLabel} · KSh {product.price.toLocaleString()} per {product.unitLabel}
+              {product.pricePerMeter ? ` · KSh ${product.pricePerMeter.toLocaleString()} per metre` : ''}
+            </p>
             <h2 className="text-xl font-bold text-gray-900 mb-3">Product details</h2>
             <p className="text-gray-700 leading-relaxed mb-6">{product.description}</p>
             <h2 className="text-xl font-bold text-gray-900 mb-3">Specifications</h2>
@@ -58,7 +61,8 @@ export default function ProductDetail() {
               <div className="flex justify-between gap-4 py-3"><dt className="text-gray-500">Profile</dt><dd className="font-semibold text-gray-900">{product.type}</dd></div>
               <div className="flex justify-between gap-4 py-3"><dt className="text-gray-500">Gauge</dt><dd className="font-semibold text-gray-900">{product.gauge}</dd></div>
               <div className="flex justify-between gap-4 py-3"><dt className="text-gray-500">Sheet length</dt><dd className="font-semibold text-gray-900">{product.length}</dd></div>
-              <div className="flex justify-between gap-4 py-3"><dt className="text-gray-500">Available colours</dt><dd className="font-semibold text-gray-900 text-right">{product.colors.join(', ')}</dd></div>
+              {product.finish && <div className="flex justify-between gap-4 py-3"><dt className="text-gray-500">Finish</dt><dd className="font-semibold text-gray-900">{product.finish}</dd></div>}
+              <div className="flex justify-between gap-4 py-3"><dt className="text-gray-500">Price per unit</dt><dd className="font-semibold text-gray-900">KSh {product.price.toLocaleString()} per {product.unitLabel}</dd></div>
             </dl>
             <p className="text-gray-600 leading-relaxed mt-6">
               Nationwide delivery is available. Contact RoofPro to confirm delivery options and timing for your location before ordering.

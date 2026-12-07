@@ -74,15 +74,15 @@ export default function Hero() {
 
         {/* Floating Price Card — desktop only */}
         <div className="absolute bottom-16 right-16 hidden lg:flex flex-col bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 text-white min-w-[220px] gap-1">
-          <p className="text-xs text-gray-400 font-medium">Sheets starting from</p>
-          <p className="text-4xl font-black text-white">KSh <span className="text-red-400">480</span></p>
-          <p className="text-xs text-gray-400 mb-3">per sheet · all gauges available</p>
+          <p className="text-xs text-gray-400 font-medium">Box profile starting from</p>
+          <p className="text-4xl font-black text-white">KSh <span className="text-red-400">500</span></p>
+          <p className="text-xs text-gray-400 mb-3">per metre · gauge 30 glossy</p>
           <div className="border-t border-white/10 pt-3 flex flex-col gap-2 text-xs text-gray-300">
             <div className="flex items-center gap-2">
               <span className="w-4 h-4 flex items-center justify-center">
                 <i className="ri-check-line text-green-400" />
               </span>
-              Box Profile, Corrugated, Tile
+              Glossy and matt box profile
             </div>
             <div className="flex items-center gap-2">
               <span className="w-4 h-4 flex items-center justify-center">
@@ -94,7 +94,7 @@ export default function Hero() {
               <span className="w-4 h-4 flex items-center justify-center">
                 <i className="ri-check-line text-green-400" />
               </span>
-              8 colour options
+              Ridge and rolltop accessories
             </div>
           </div>
         </div>

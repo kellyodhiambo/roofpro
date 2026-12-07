@@ -23,9 +23,9 @@ const faqs = [
       'We accept M-Pesa, bank transfers, and cash on delivery (select areas). Payment is confirmed before dispatch for upcountry orders. Nairobi orders can be pay-on-delivery.',
   },
   {
-    question: 'What is the difference between Gauge 30, 28, and 26?',
+    question: 'What is the difference between Gauge 30 and Gauge 28?',
     answer:
-      'Gauge refers to the thickness — lower gauge = thicker & stronger sheet. Gauge 30 (0.30mm) is standard for residential homes. Gauge 28 (0.35mm) is heavy-duty for commercial use. Gauge 26 (0.40mm) is industrial-grade for extreme conditions.',
+      'RoofPro currently lists versatile profile mabati in both Gauge 28 and Gauge 30. Contact us to confirm the specifications that best suit your project.',
   },
   {
     question: 'Do you offer installation services?',
@@ -35,7 +35,7 @@ const faqs = [
   {
     question: 'What warranty do the mabati sheets come with?',
     answer:
-      'All our products come with manufacturer warranties: 8 years for standard corrugated (Gauge 30), 12–15 years for heavy-duty (Gauge 28), and lifetime warranty for industrial-grade (Gauge 26) sheets.',
+      'Warranty terms can vary by product and finish. Contact our team to confirm the applicable manufacturer warranty before ordering.',
   },
   {
     question: 'Can I return or exchange sheets?',

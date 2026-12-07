@@ -10,11 +10,11 @@ const DELIVERY_FEE_UPCOUNTRY = 2000;
 interface CheckoutFormProps {
   items: CartItem[];
   totalPrice: number;
-  totalSheets: number;
+  totalItems: number;
   onSuccess: (orderNumber: string) => void;
 }
 
-export default function CheckoutForm({ items, totalPrice, totalSheets, onSuccess }: CheckoutFormProps) {
+export default function CheckoutForm({ items, totalPrice, totalItems, onSuccess }: CheckoutFormProps) {
   const [form, setForm] = useState({
     fullName: '',
     phone: '',
@@ -59,7 +59,7 @@ export default function CheckoutForm({ items, totalPrice, totalSheets, onSuccess
     const orderLines = items
       .map(
         item =>
-          `▪️ ${item.name} (G${item.gauge}, ${item.length}) — ${item.color} — x${item.quantity} = KSh ${(item.price * item.quantity).toLocaleString()}`
+          `▪️ ${item.name} (G${item.gauge}, ${item.length})${item.color !== 'Standard' ? ` — ${item.color}` : ''} — x${item.quantity} ${item.unitLabel}${item.quantity !== 1 ? 's' : ''} = KSh ${(item.price * item.quantity).toLocaleString()}`
       )
       .join('%0A');
 
@@ -76,7 +76,7 @@ export default function CheckoutForm({ items, totalPrice, totalSheets, onSuccess
       '🛒 *ORDER DETAILS:*',
       decodeURIComponent(orderLines),
       '─────────────────────',
-      `📦 *Total Sheets:* ${totalSheets}`,
+      `📦 *Total Items:* ${totalItems}`,
       `💰 *Subtotal:* KSh ${totalPrice.toLocaleString()}`,
       `🚚 *Delivery Fee:* KSh ${deliveryFee.toLocaleString()}`,
       `💳 *GRAND TOTAL:* KSh ${grandTotal.toLocaleString()}`,
@@ -229,7 +229,7 @@ export default function CheckoutForm({ items, totalPrice, totalSheets, onSuccess
       {/* Order Total */}
       <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
         <div className="flex justify-between text-sm mb-2">
-          <span className="text-gray-500">Subtotal ({totalSheets} sheets)</span>
+          <span className="text-gray-500">Subtotal ({totalItems} items)</span>
           <span className="font-semibold text-gray-900">KSh {totalPrice.toLocaleString()}</span>
         </div>
         <div className="flex justify-between text-sm mb-3">

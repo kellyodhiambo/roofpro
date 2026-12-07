@@ -38,7 +38,7 @@ try {
     const slug = getProductSlug(product);
     const url = `${origin}/products/${slug}`;
     const title = `${product.name}, Gauge ${product.gauge} ${product.length} | RoofPro Kenya`;
-    const description = `${product.description} Price: KSh ${product.price.toLocaleString()} per sheet. Order online from RoofPro and arrange delivery across Kenya.`;
+    const description = `${product.description} Price: KSh ${product.price.toLocaleString()} per ${product.unitLabel}${product.pricePerMeter ? ` (KSh ${product.pricePerMeter.toLocaleString()} per metre)` : ''}. Order online from RoofPro and arrange delivery across Kenya.`;
     const page = React.createElement(
       MemoryRouter,
       { initialEntries: [`/products/${slug}`] },

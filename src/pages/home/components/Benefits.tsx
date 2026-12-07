@@ -19,15 +19,15 @@ const benefits = [
     icon: 'ri-price-tag-3-line',
     title: 'Unbeatable Prices',
     description:
-      'Get factory-direct pricing with no hidden charges. We offer competitive rates starting from KSh 480/sheet, beating any market price in Kenya.',
+      'Gauge 30 glossy box profile starts at KSh 500 per metre. Gauge 30 matt box profile is KSh 600 per metre. Sheet totals depend on the selected length.',
     color: 'text-green-700',
     bg: 'bg-green-50',
   },
   {
     icon: 'ri-palette-line',
-    title: 'Wide Color Range',
+    title: 'Glossy and Matt Finishes',
     description:
-      'Choose from 8+ stunning colors including Red, Blue, Green, Grey, Brown, Black, Zinc, and Brick Red. Match your dream home perfectly.',
+      'Choose between glossy and matt gauge 30 box profile finishes, plus versatile mabati in gauge 28 and gauge 30.',
     color: 'text-purple-600',
     bg: 'bg-purple-50',
   },
@@ -43,7 +43,7 @@ const benefits = [
     icon: 'ri-verified-badge-line',
     title: 'Quality Guarantee',
     description:
-      'Every sheet comes with a manufacturer\'s warranty — from 8 years on standard gauge to lifetime warranty on industrial-grade mabati.',
+      'Ask our team to confirm the product specifications and applicable manufacturer warranty before placing your order.',
     color: 'text-red-700',
     bg: 'bg-red-50',
   },

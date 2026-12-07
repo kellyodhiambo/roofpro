@@ -15,7 +15,7 @@ export default function Home() {
     <div className="min-h-screen font-sans pb-20 md:pb-0">
       <SEO
         title="Buy Mabati Online in Kenya | RoofPro Nationwide Delivery"
-        description="Shop box profile, corrugated, Romano tile profile and deep corrugated mabati online. Compare gauges, colours and prices, then arrange delivery anywhere in Kenya."
+        description="Shop glossy and matt gauge 30 box profile, versatile gauge 28 and 30 mabati, ridges and rolltops. Compare per-metre rates and sheet prices, then arrange delivery in Kenya."
       />
       <Navbar />
       <main>

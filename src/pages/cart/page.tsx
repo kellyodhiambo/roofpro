@@ -8,7 +8,7 @@ import { useCart } from '../../context/CartContext';
 import SEO from '../../components/SEO';
 
 export default function Cart() {
-  const { items, totalPrice, totalSheets, clearCart } = useCart();
+  const { items, totalPrice, totalItems, clearCart } = useCart();
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
 
   const handleOrderSuccess = (num: string) => {
@@ -30,7 +30,7 @@ export default function Cart() {
           <p className="text-red-400 text-xs font-bold tracking-widest uppercase mb-2">Shopping</p>
           <h1 className="text-3xl sm:text-4xl font-black text-white">Your Cart</h1>
           {items.length > 0 && !orderSuccess && (
-            <p className="text-gray-400 text-sm mt-1">{totalSheets} sheet{totalSheets !== 1 ? 's' : ''} selected</p>
+            <p className="text-gray-400 text-sm mt-1">{totalItems} item{totalItems !== 1 ? 's' : ''} selected</p>
           )}
         </div>
       </section>
@@ -124,6 +124,7 @@ export default function Cart() {
                   gauge={item.gauge}
                   length={item.length}
                   price={item.price}
+                  unitLabel={item.unitLabel}
                   quantity={item.quantity}
                   color={item.color}
                   image={item.image}
@@ -140,7 +141,7 @@ export default function Cart() {
                         className="w-2.5 h-2.5 rounded-full flex-shrink-0 ring-1 ring-gray-200"
                         style={{ backgroundColor: '#C41E3A' }}
                       />
-                      <span className="truncate max-w-[200px]">{item.name} ({item.color}) x{item.quantity}</span>
+                      <span className="truncate max-w-[200px]">{item.name}{item.color !== 'Standard' ? ` (${item.color})` : ''} x{item.quantity}</span>
                     </span>
                     <span className="font-semibold text-gray-900">KSh {(item.price * item.quantity).toLocaleString()}</span>
                   </div>
@@ -166,7 +167,7 @@ export default function Cart() {
                 <CheckoutForm
                   items={items}
                   totalPrice={totalPrice}
-                  totalSheets={totalSheets}
+                  totalItems={totalItems}
                   onSuccess={handleOrderSuccess}
                 />
               </div>

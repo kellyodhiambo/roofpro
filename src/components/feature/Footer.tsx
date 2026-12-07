@@ -36,7 +36,7 @@ export default function Footer() {
             <a href="#products" className="hover:text-red-400 transition-colors">Our Products</a>
           </h4>
           <ul className="space-y-3 text-sm">
-            {['Box Profile Mabati', 'Corrugated Sheets', 'Tile Profile (Romano)', 'Deep Corrugated', 'Gauge 26 Sheets', 'Gauge 28 Sheets', 'Gauge 30 Sheets'].map(item => (
+            {['Glossy Box Profile', 'Matt Box Profile', 'Versatile Mabati', 'Ridges', 'Rolltops', 'Gauge 28 Sheets', 'Gauge 30 Sheets'].map(item => (
               <li key={item}>
                 <Link to="/products" className="hover:text-red-400 transition-colors duration-200">
                   {item}

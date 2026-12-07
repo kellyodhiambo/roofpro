@@ -5,9 +5,9 @@ import Footer from '../../components/feature/Footer';
 import ProductCard from './components/ProductCard';
 import SEO from '../../components/SEO';
 
-const types = ['All', 'Box Profile', 'Corrugated', 'Tile Profile', 'Deep Corrugated'];
-const gauges = ['All', '26', '28', '30'];
-const lengths = ['All', '2m (6ft)', '3m (10ft)'];
+const types = ['All', 'Box Profile', 'Versatile', 'Ridge', 'Rolltop'];
+const gauges = ['All', '28', '30'];
+const lengths = ['All', '2m (6ft)', '3m (10ft)', 'Each'];
 
 export default function Products() {
   const [activeType, setActiveType] = useState('All');
@@ -39,7 +39,7 @@ export default function Products() {
     <div className="min-h-screen bg-gray-50 font-sans pb-20 md:pb-0">
       <SEO
         title="Mabati Prices and Roofing Sheets Online | RoofPro Kenya"
-        description="Compare online prices for box profile, corrugated, Romano tile profile and deep corrugated mabati in 26, 28 and 30 gauge. Shop RoofPro Kenya and arrange delivery."
+        description="Compare glossy and matt gauge 30 box profile, versatile gauge 28 and 30 mabati, ridge and rolltop prices. Roofing sheets are priced by length; accessories are priced per piece."
       />
       <Navbar />
 

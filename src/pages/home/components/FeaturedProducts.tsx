@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { featuredProducts, COLORS } from '../../../mocks/products';
+import { featuredProducts, COLORS, getProductSlug } from '../../../mocks/products';
 import { useCart } from '../../../context/CartContext';
 
 export default function FeaturedProducts() {
@@ -11,7 +11,7 @@ export default function FeaturedProducts() {
   const handleAddToCart = (productId: string) => {
     const product = featuredProducts.find(p => p.id === productId);
     if (!product) return;
-    const color = selectedColors[productId] || product.colors[0];
+    const color = selectedColors[productId] || product.colors[0] || 'Standard';
     addItem({
       productId: product.id,
       name: product.name,
@@ -19,6 +19,8 @@ export default function FeaturedProducts() {
       gauge: product.gauge,
       length: product.length,
       price: product.price,
+      unitLabel: product.unitLabel,
+      pricePerMeter: product.pricePerMeter,
       quantity: 1,
       color,
       image: product.image,
@@ -68,11 +70,18 @@ export default function FeaturedProducts() {
               >
                 {/* Image */}
                 <div className="relative w-full h-40 bg-gray-100 overflow-hidden">
-                  <img
-                    src={product.image}
-                    alt={`${product.name} ${product.type} gauge ${product.gauge}`}
-                    className="w-full h-full object-cover object-top"
-                  />
+                    {product.image ? (
+                      <img
+                        src={product.image}
+                        alt={`${product.name} ${product.type} gauge ${product.gauge}`}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-gray-500">
+                        <i className="ri-building-2-line text-3xl" />
+                        <span className="text-xs font-semibold">{product.finish ?? product.type}</span>
+                      </div>
+                    )}
                   {product.badge && (
                     <span className="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
                       {product.badge}
@@ -87,18 +96,21 @@ export default function FeaturedProducts() {
                 <div className="p-3 flex flex-col flex-1 gap-2.5">
                   <div>
                     <p className="text-xs text-red-500 font-bold uppercase tracking-wider mb-0.5 leading-tight">{product.type}</p>
-                    <h3 className="text-xs font-black text-gray-900 leading-snug">{product.name}</h3>
+                    <h3 className="text-xs font-black text-gray-900 leading-snug">
+                      <Link to={`/products/${getProductSlug(product)}`} className="hover:text-red-600">{product.name}</Link>
+                    </h3>
                     <p className="text-xs text-gray-400 mt-0.5">G{product.gauge} · {product.length}</p>
                   </div>
 
                   {/* Price */}
                   <div className="flex items-baseline gap-1">
                     <span className="text-base font-black text-gray-900">KSh {product.price.toLocaleString()}</span>
-                    <span className="text-xs text-gray-400">/sheet</span>
+                    <span className="text-xs text-gray-400">/{product.unitLabel}</span>
                   </div>
+                  {product.pricePerMeter && <p className="text-xs text-gray-500">KSh {product.pricePerMeter.toLocaleString()} per metre</p>}
 
                   {/* Color Selector */}
-                  <div>
+                  {product.colors.length > 0 && <div>
                     <p className="text-xs text-gray-400 mb-1">
                       <span className="text-gray-600 font-medium">{selectedColor}</span>
                     </p>
@@ -115,7 +127,7 @@ export default function FeaturedProducts() {
                         />
                       ))}
                     </div>
-                  </div>
+                  </div>}
 
                   {/* Add to Cart */}
                   <button

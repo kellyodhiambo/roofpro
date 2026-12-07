@@ -11,7 +11,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useCart();
-  const [selectedColor, setSelectedColor] = useState(product.colors[0]);
+  const [selectedColor, setSelectedColor] = useState(product.colors[0] ?? '');
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -23,8 +23,10 @@ export default function ProductCard({ product }: ProductCardProps) {
       gauge: product.gauge,
       length: product.length,
       price: product.price,
+      unitLabel: product.unitLabel,
+      pricePerMeter: product.pricePerMeter,
       quantity,
-      color: selectedColor,
+      color: selectedColor || 'Standard',
       image: product.image,
     });
     setAdded(true);
@@ -38,11 +40,18 @@ export default function ProductCard({ product }: ProductCardProps) {
     <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex flex-col">
       {/* Image */}
       <div className="relative w-full h-52 bg-gray-100 overflow-hidden">
-        <img
-          src={product.image}
-          alt={`${product.name} gauge ${product.gauge} ${product.length}`}
-          className="w-full h-full object-cover object-top"
-        />
+        {product.image ? (
+          <img
+            src={product.image}
+            alt={`${product.name} gauge ${product.gauge} ${product.length}`}
+            className="w-full h-full object-cover object-top"
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-gray-500">
+            <i className="ri-building-2-line text-4xl" />
+            <span className="text-sm font-semibold">{product.finish ?? product.type}</span>
+          </div>
+        )}
         {product.badge && (
           <span className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">
             {product.badge}
@@ -72,9 +81,12 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Price */}
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xs text-gray-400">Price per sheet</span>
+            <span className="text-xs text-gray-400">
+              {product.pricePerMeter ? `KSh ${product.pricePerMeter.toLocaleString()} per metre` : `Price per ${product.unitLabel}`}
+            </span>
             <div className="flex items-baseline gap-1">
               <span className="text-2xl font-black text-gray-900">KSh {product.price.toLocaleString()}</span>
+              <span className="text-xs text-gray-500">/{product.unitLabel}</span>
             </div>
           </div>
           <div className="text-right text-xs text-gray-400">
@@ -84,7 +96,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Color */}
-        <div>
+        {product.colors.length > 0 && <div>
           <p className="text-xs text-gray-400 mb-2">
             Color: <span className="text-gray-800 font-semibold">{selectedColor}</span>
           </p>
@@ -103,7 +115,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               />
             ))}
           </div>
-        </div>
+        </div>}
 
         {/* Quantity */}
         <div className="flex items-center gap-3">
@@ -123,7 +135,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               <i className="ri-add-line text-sm" />
             </button>
           </div>
-          <span className="text-xs text-gray-400">sheets</span>
+          <span className="text-xs text-gray-400">{product.unitLabel}s</span>
         </div>
 
         {/* Features */}

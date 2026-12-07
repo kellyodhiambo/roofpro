@@ -4,7 +4,7 @@ import { useCart } from '../../context/CartContext';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const { totalSheets } = useCart();
+  const { totalItems } = useCart();
   const location = useLocation();
 
   useEffect(() => {
@@ -66,9 +66,9 @@ export default function Navbar() {
                 className="relative flex items-center justify-center w-10 h-10 cursor-pointer"
               >
                 <i className={`ri-shopping-cart-2-line text-xl ${scrolled ? 'text-gray-800' : 'text-gray-800'}`} />
-                {totalSheets > 0 && (
+                {totalItems > 0 && (
                   <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
-                    {totalSheets > 99 ? '99+' : totalSheets}
+                    {totalItems > 99 ? '99+' : totalItems}
                   </span>
                 )}
               </Link>
@@ -87,9 +87,9 @@ export default function Navbar() {
                 className="relative flex items-center justify-center w-10 h-10 cursor-pointer"
               >
                 <i className={`ri-shopping-cart-2-line text-2xl ${scrolled ? 'text-gray-800' : 'text-white'}`} />
-                {totalSheets > 0 && (
+                {totalItems > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 bg-red-600 text-white text-xs font-black w-5 h-5 rounded-full flex items-center justify-center leading-none">
-                    {totalSheets > 99 ? '99+' : totalSheets}
+                    {totalItems > 99 ? '99+' : totalItems}
                   </span>
                 )}
               </Link>
@@ -129,9 +129,9 @@ export default function Navbar() {
                       }`}
                     />
                     {/* Cart badge */}
-                    {tab.path === '/cart' && totalSheets > 0 && (
+                    {tab.path === '/cart' && totalItems > 0 && (
                       <span className="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-xs font-black w-4 h-4 rounded-full flex items-center justify-center leading-none ring-2 ring-white">
-                        {totalSheets > 9 ? '9+' : totalSheets}
+                        {totalItems > 9 ? '9+' : totalItems}
                       </span>
                     )}
                   </span>
