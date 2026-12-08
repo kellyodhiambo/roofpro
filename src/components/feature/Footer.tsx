@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { nyanzaCounties } from '../../mocks/counties-seo';
 
 const WHATSAPP_NUMBER = '254713720383';
 
@@ -13,11 +14,11 @@ export default function Footer() {
         <div>
           <img
             src="https://public.readdy.ai/ai/img_res/98cf184d-bd8d-440e-af06-7e4cacb5f751.png"
-            alt="Mabati Kenya"
+            alt="Roof Pro Superior Work"
             className="h-12 w-auto object-contain mb-4 brightness-0 invert"
           />
           <p className="text-sm text-gray-400 leading-relaxed mb-5">
-            Kenya&apos;s trusted supplier of quality roofing sheets. Durable, affordable mabati delivered nationwide.
+            Roof Pro Superior Work supplies glossy and matt box profile, versatile mabati, ridges and rolltops. Contact us to arrange delivery.
           </p>
           <a
             href={whatsappLink}
@@ -54,6 +55,10 @@ export default function Footer() {
           <ul className="space-y-3 text-sm">
             <li><Link to="/" className="hover:text-red-400 transition-colors duration-200">Home</Link></li>
             <li><Link to="/products" className="hover:text-red-400 transition-colors duration-200">Products</Link></li>
+            <li><Link to="/mabati-delivery/nyanza" className="hover:text-red-400 transition-colors duration-200">Mabati delivery in Nyanza</Link></li>
+            {nyanzaCounties.map(county => (
+              <li key={county.slug}><Link to={`/mabati-delivery/${county.slug}`} className="hover:text-red-400 transition-colors duration-200">Mabati in {county.name}</Link></li>
+            ))}
             <li><Link to="/cart" className="hover:text-red-400 transition-colors duration-200">My Cart</Link></li>
             <li><a href="#track-order" className="hover:text-red-400 transition-colors duration-200">Track Order</a></li>
             <li><a href="#faq" className="hover:text-red-400 transition-colors duration-200">FAQ</a></li>
@@ -102,7 +107,7 @@ export default function Footer() {
       <div className="border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-gray-500">
-            &copy; {new Date().getFullYear()} Mabati Kenya. All rights reserved.
+            &copy; {new Date().getFullYear()} Roof Pro Superior Work. All rights reserved.
           </p>
           <div className="flex items-center gap-3">
             {[

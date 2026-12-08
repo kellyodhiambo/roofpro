@@ -35,7 +35,7 @@ export default function Navbar() {
             <Link to="/" className="flex items-center gap-2 flex-shrink-0">
               <img
                 src="https://public.readdy.ai/ai/img_res/98cf184d-bd8d-440e-af06-7e4cacb5f751.png"
-                alt="Mabati Kenya Logo"
+                alt="Roof Pro Superior Work logo"
                 className="h-10 w-auto object-contain"
               />
             </Link>

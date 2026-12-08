@@ -22,7 +22,7 @@ export default function Hero() {
           <div className="flex items-center gap-2 mb-5">
             <span className="w-8 h-px bg-red-500" />
             <span className="text-red-400 text-xs font-bold tracking-[0.2em] uppercase">
-              Kenya&apos;s Trusted Mabati Supplier
+              Roof Pro Superior Work · Kenya
             </span>
           </div>
 

@@ -12,8 +12,8 @@ export default function ProductDetail() {
 
   if (!product) return <NotFound />;
 
-  const title = `${product.name}, Gauge ${product.gauge} ${product.length} | RoofPro Kenya`;
-  const description = `${product.description} Price: KSh ${product.price.toLocaleString()} per ${product.unitLabel}${product.pricePerMeter ? ` (KSh ${product.pricePerMeter.toLocaleString()} per metre)` : ''}. Order online from RoofPro and arrange delivery across Kenya.`;
+  const title = `${product.name}, Gauge ${product.gauge} ${product.length} | Roof Pro Superior Work`;
+  const description = `${product.description} Price: KSh ${product.price.toLocaleString()} per ${product.unitLabel}${product.pricePerMeter ? ` (KSh ${product.pricePerMeter.toLocaleString()} per metre)` : ''}. Order online from Roof Pro Superior Work and arrange delivery across Kenya.`;
   const productData = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -21,7 +21,7 @@ export default function ProductDetail() {
     description: product.description,
     ...(product.image ? { image: product.image } : {}),
     sku: product.id,
-    brand: { '@type': 'Brand', name: 'RoofPro' },
+    brand: { '@type': 'Brand', name: 'Roof Pro Superior Work' },
     offers: {
       '@type': 'Offer',
       priceCurrency: 'KES',
@@ -46,7 +46,7 @@ export default function ProductDetail() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
           <section>
-            <p className="text-sm font-bold uppercase text-red-600 mb-2">RoofPro Kenya product</p>
+            <p className="text-sm font-bold uppercase text-red-600 mb-2">Roof Pro Superior Work product</p>
             <h1 className="text-3xl sm:text-4xl font-black text-gray-900 mb-3">
               {product.name} Gauge {product.gauge}
             </h1>

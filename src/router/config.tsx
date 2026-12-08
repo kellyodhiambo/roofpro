@@ -4,6 +4,7 @@ import Home from "../pages/home/page";
 import Products from "../pages/products/page";
 import ProductDetail from "../pages/products/detail";
 import Cart from "../pages/cart/page";
+import { CountyLanding, CountyProductLanding, NyanzaLanding, SEOGuidePage } from "../pages/seo/local-pages";
 
 const routes: RouteObject[] = [
   {
@@ -17,6 +18,22 @@ const routes: RouteObject[] = [
   {
     path: "/products/:slug",
     element: <ProductDetail />,
+  },
+  {
+    path: "/mabati-delivery/nyanza",
+    element: <NyanzaLanding />,
+  },
+  {
+    path: "/mabati-delivery/:county/:product",
+    element: <CountyProductLanding />,
+  },
+  {
+    path: "/mabati-delivery/:county",
+    element: <CountyLanding />,
+  },
+  {
+    path: "/guides/:slug",
+    element: <SEOGuidePage />,
   },
   {
     path: "/cart",

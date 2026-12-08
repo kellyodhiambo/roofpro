@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <div className="min-h-screen font-sans pb-20 md:pb-0">
       <SEO
-        title="Buy Mabati Online in Kenya | RoofPro Nationwide Delivery"
+        title="Buy Mabati Online in Kenya | Roof Pro Superior Work"
         description="Shop glossy and matt gauge 30 box profile, versatile gauge 28 and 30 mabati, ridges and rolltops. Compare per-metre rates and sheet prices, then arrange delivery in Kenya."
       />
       <Navbar />

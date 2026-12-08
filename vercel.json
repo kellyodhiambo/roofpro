@@ -1,6 +1,22 @@
 {
   "rewrites": [
     {
+      "source": "/mabati-delivery/nyanza",
+      "destination": "/mabati-delivery/nyanza/index.html"
+    },
+    {
+      "source": "/mabati-delivery/:county/:product",
+      "destination": "/mabati-delivery/:county/:product/index.html"
+    },
+    {
+      "source": "/mabati-delivery/:county",
+      "destination": "/mabati-delivery/:county/index.html"
+    },
+    {
+      "source": "/guides/:slug",
+      "destination": "/guides/:slug/index.html"
+    },
+    {
       "source": "/products/:slug",
       "destination": "/products/:slug/index.html"
     },

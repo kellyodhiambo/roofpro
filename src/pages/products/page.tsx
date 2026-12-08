@@ -38,7 +38,7 @@ export default function Products() {
   return (
     <div className="min-h-screen bg-gray-50 font-sans pb-20 md:pb-0">
       <SEO
-        title="Mabati Prices and Roofing Sheets Online | RoofPro Kenya"
+        title="Mabati Prices and Roofing Sheets Online | Roof Pro Superior Work"
         description="Compare glossy and matt gauge 30 box profile, versatile gauge 28 and 30 mabati, ridge and rolltop prices. Roofing sheets are priced by length; accessories are priced per piece."
       />
       <Navbar />
