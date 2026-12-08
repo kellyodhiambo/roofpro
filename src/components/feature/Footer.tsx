@@ -12,11 +12,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* Brand */}
         <div>
-          <img
-            src="https://public.readdy.ai/ai/img_res/98cf184d-bd8d-440e-af06-7e4cacb5f751.png"
-            alt="Roof Pro Superior Work"
-            className="h-12 w-auto object-contain mb-4 brightness-0 invert"
-          />
+          <p className="text-white text-lg font-black mb-4">Roof Pro Superior Work</p>
           <p className="text-sm text-gray-400 leading-relaxed mb-5">
             Roof Pro Superior Work supplies glossy and matt box profile, versatile mabati, ridges and rolltops. Contact us to arrange delivery.
           </p>

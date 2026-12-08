@@ -65,7 +65,7 @@ export default function ProductDetail() {
               <div className="flex justify-between gap-4 py-3"><dt className="text-gray-500">Price per unit</dt><dd className="font-semibold text-gray-900">KSh {product.price.toLocaleString()} per {product.unitLabel}</dd></div>
             </dl>
             <p className="text-gray-600 leading-relaxed mt-6">
-              Nationwide delivery is available. Contact RoofPro to confirm delivery options and timing for your location before ordering.
+              Contact Roof Pro Superior Work to confirm delivery availability, options and timing for your location before ordering.
             </p>
             <Link to="/products" className="inline-flex mt-6 text-red-700 font-semibold hover:underline">
               Browse all mabati products

@@ -25,7 +25,7 @@ const faqs = [
   {
     question: 'What is the difference between Gauge 30 and Gauge 28?',
     answer:
-      'RoofPro currently lists versatile profile mabati in both Gauge 28 and Gauge 30. Contact us to confirm the specifications that best suit your project.',
+      'Roof Pro Superior Work currently lists versatile profile mabati in both Gauge 28 and Gauge 30. Contact us to confirm the specifications that best suit your project.',
   },
   {
     question: 'Do you offer installation services?',

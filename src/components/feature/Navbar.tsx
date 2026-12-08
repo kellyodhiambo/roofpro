@@ -32,12 +32,8 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-18">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 flex-shrink-0">
-              <img
-                src="https://public.readdy.ai/ai/img_res/98cf184d-bd8d-440e-af06-7e4cacb5f751.png"
-                alt="Roof Pro Superior Work logo"
-                className="h-10 w-auto object-contain"
-              />
+            <Link to="/" className="flex items-center flex-shrink-0 max-w-[11rem] sm:max-w-none">
+              <span className="text-sm sm:text-base font-black leading-tight text-gray-900">Roof Pro Superior Work</span>
             </Link>
 
             {/* Desktop Nav Links */}
